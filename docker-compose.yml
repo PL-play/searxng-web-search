@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    restart: unless-stopped
+    volumes:
+      - ./searxng:/etc/searxng
+    networks:
+      - searxng-net
+
+  searxng-gateway:
+    build: ./searxng-gateway
+    container_name: searxng-gateway
+    restart: unless-stopped
+    env_file:
+      - ./searxng-gateway.env
+    depends_on:
+      - searxng
+    ports:
+      - "18123:8000"
+    networks:
+      - searxng-net
+
+networks:
+  searxng-net:
+    driver: bridge
+

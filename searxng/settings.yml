@@ -1,0 +1,13 @@
+use_default_settings: true
+
+server:
+  secret_key: "your_secret_key"
+  base_url: http://localhost:8080/
+  bind_address: "0.0.0.0"
+  port: 8080
+  limiter: false   # 私有实例，由 gateway 做鉴权与限流，关闭内置 limiter 避免 403
+
+search:
+  formats:
+    - html
+    - json
